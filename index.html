@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Role-Based AI Chatbot</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: linear-gradient(135deg, #eef2ff, #f8fafc);
+            padding: 48px 16px;
+            color: #0f172a;
+        }
+
+        .box {
+            background: #ffffff;
+            max-width: 820px;
+            margin: auto;
+            padding: 36px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+
+        .header h2 {
+            margin: 0;
+            font-size: 1.6rem;
+            font-weight: 600;
+        }
+
+        .header p {
+            margin-top: 6px;
+            font-size: 0.95rem;
+            color: #64748b;
+        }
+
+        .section {
+            margin-top: 32px;
+            padding-top: 28px;
+            border-top: 1px dashed #e5e7eb;
+        }
+
+        .section:first-of-type {
+            border-top: none;
+            padding-top: 0;
+        }
+
+        label {
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        textarea, select {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 14px;
+            border: 1px solid #d1d5db;
+            font-size: 0.95rem;
+            background: #fafafa;
+            resize: none;
+        }
+
+        textarea:focus, select:focus {
+            outline: none;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+            background: #ffffff;
+        }
+
+        button {
+            margin-top: 28px;
+            width: 100%;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            border: none;
+            font-size: 1rem;
+            padding: 14px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        button:hover {
+            opacity: 0.95;
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 0.7rem;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: #eef2ff;
+            color: #4338ca;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+
+    <div class="header">
+        <h2>🤖 Role-Based AI Chatbot</h2>
+        <p>Same question, different answers — based on prompt engineering.</p>
+    </div>
+
+    <!-- USER INPUT -->
+    <div class="section">
+        <label>Your question</label>
+        <textarea id="question" placeholder="e.g., How should I stay healthy?"></textarea>
+    </div>
+
+    <!-- ROLE SELECTION -->
+    <div class="section">
+        <label>Select chatbot role</label>
+        <select id="role">
+            <option value="teacher">Teacher</option>
+            <option value="fitness">Fitness Coach</option>
+            <option value="hr">HR Professional</option>
+        </select>
+    </div>
+
+    <button onclick="generate()">Generate Response</button>
+
+    <!-- NAIVE PROMPT -->
+    <div class="section">
+        <span class="tag">Before</span>
+        <label>Naive Prompt</label>
+        <textarea id="naive"></textarea>
+    </div>
+
+    <!-- ENGINEERED PROMPT -->
+    <div class="section">
+        <span class="tag">After</span>
+        <label>Engineered Prompt (Role-Based)</label>
+        <textarea id="engineered"></textarea>
+    </div>
+
+    <!-- RESPONSE -->
+    <div class="section">
+        <label>Sample Chatbot Response</label>
+        <textarea id="response"></textarea>
+    </div>
+
+</div>
+
+<script>
+function generate() {
+    const question = document.getElementById("question").value.trim() || "Give advice";
+    const role = document.getElementById("role").value;
+
+    // Naive prompt
+    document.getElementById("naive").value =
+        "Answer the following question: " + question;
+
+    let engineeredPrompt = "";
+    let response = "";
+
+    if (role === "teacher") {
+        engineeredPrompt =
+            "Act as a patient teacher. Explain the answer in simple terms with basic examples.";
+
+        response =
+            "To stay healthy, you should eat nutritious food, exercise regularly, and get enough sleep. " +
+            "Avoid junk food and try to maintain a daily routine that keeps your body active.";
+    }
+
+    else if (role === "fitness") {
+        engineeredPrompt =
+            "Act as a fitness coach. Give practical, action-oriented advice focused on physical health.";
+
+        response =
+            "Staying healthy requires consistency. Work out at least 4–5 times a week, " +
+            "include strength training and cardio, eat protein-rich foods, and stay hydrated.";
+    }
+
+    else if (role === "hr") {
+        engineeredPrompt =
+            "Act as an HR professional. Focus on work-life balance, mental health, and lifestyle habits.";
+
+        response =
+            "Health is about balance. Take regular breaks, manage work stress, maintain proper posture, " +
+            "and ensure you disconnect from work to recharge both mentally and physically.";
+    }
+
+    document.getElementById("engineered").value = engineeredPrompt;
+    document.getElementById("response").value = response;
+}
+</script>
+
+</body>
+</html>
